@@ -1,420 +1,206 @@
+# Lab7Web
 
-Lab7Web (1)
-Nama: Dedi Ramadhsn
-NIM: 312410171
-Kelas: I241B
-Mata Kuliah: Pemrograman Web 2
-PHP Codeigniter
-Praktikum Pemrograman Web 2
-Implementasi Routing dan Layouting Menggunakan CodeIgniter 4
-Project ini dibuat untuk memenuhi tugas Praktikum Pemrograman Web 2 dengan menggunakan framework CodeIgniter 4.
-Fokus utama project ini adalah memahami konsep Routing, Controller, View, dan Layouting (Template).
+Nama: Dedi Ramadhan  
+NIM: 312410171  
+Kelas: I241B  
+Mata Kuliah: Pemrograman Web 2  
 
-Perubahan Navigation Bar
-Navigation bar diperbaiki agar sesuai dengan route yang telah didaftarkan pada Routes.php.
-Sebelumnya terjadi error 404 karena URL pada navbar tidak sesuai dengan routing.
+## Implementasi Routing dan Layouting Menggunakan CodeIgniter 4
 
-Navbar diperbarui menggunakan base_url() agar lebih dinamis dan tidak menyebabkan error ketika project dipindahkan.
+Project ini dibuat untuk memenuhi tugas Praktikum Pemrograman Web 2 menggunakan framework CodeIgniter 4.  
+Fokus pada konsep Routing, Controller, View, dan Layouting (Template).
 
-Contoh:
+---
 
-/ → Home
-/about → About
-/contact → Contact
-/faqs → FAQ
-/page/tos → Terms of Service
-Routing (Routes.php)
-Routing digunakan untuk menghubungkan URL dengan method pada controller.
+## Lab7Web (1)
 
-Contoh konfigurasi:
+### Perbaikan Navigation Bar
+Navigation bar diperbaiki agar sesuai dengan routing pada Routes.php.
 
-/ diarahkan ke Page::home
-/about diarahkan ke Page::about
-/contact diarahkan ke Page::contact
-/faqs diarahkan ke Page::faqs
-/page/tos diarahkan ke Page::tos
-AutoRoute juga diaktifkan untuk mempermudah pemanggilan method controller.
+Perbaikan:
+- Menggunakan base_url()
+- Menyesuaikan URL dengan routing
 
-Fungsi routing:
+Daftar menu:
+- / → Home  
+- /about → About  
+- /contact → Contact  
+- /faqs → FAQ  
+- /page/tos → Terms of Service  
 
-Mengatur halaman yang ditampilkan berdasarkan URL
-Menghindari error 404 akibat URL yang tidak terdaftar
-Controller (Page.php)
-Controller Page berfungsi untuk:
+---
 
-Menerima request dari route
-Mengirim data ke view
-Menentukan tampilan yang ditampilkan
-Setiap method (home, about, contact, faqs, tos) mengirimkan:
+### Routing (Routes.php)
 
-title
-content
-ke masing-masing view.
+Konfigurasi routing:
+- / → Page::home  
+- /about → Page::about  
+- /contact → Page::contact  
+- /faqs → Page::faqs  
+- /page/tos → Page::tos  
 
-Layouting Menggunakan Template
-Agar semua halaman memiliki tampilan yang sama, digunakan template:
+Fungsi:
+- Menentukan halaman berdasarkan URL  
+- Menghindari error 404  
 
-template/header.php
-template/footer.php
-Setiap view menggunakan:
+---
 
+### Controller (Page.php)
+
+Fungsi controller:
+- Menerima request  
+- Mengirim data ke view  
+- Mengatur tampilan  
+
+Data yang dikirim:
+- title  
+- content  
+
+---
+
+### Layouting (Template)
+
+File:
+- template/header.php
+- template/footer.php
+
+Digunakan dengan:
 $this->include('template/header');
 $this->include('template/footer');
-Tujuan penggunaan template:
 
-Menghindari pengulangan kode HTML
-Membuat tampilan konsisten
-Mempermudah pengelolaan layout
-Styling
-Styling dilakukan menggunakan file CSS yang berada di folder public/.
+Tujuan:
+- Menghindari pengulangan kode  
+- Konsisten tampilan  
+- Mudah dikelola  
 
-CSS digunakan untuk:
+---
 
-Mengatur warna tampilan
-Membuat card/kotak biru
-Mengatur layout halaman
-Membuat tampilan lebih rapi dan modern
-Struktur Project
-Controllers → Mengatur logika aplikasi
-Views → Menampilkan halaman
-Template → Header dan Footer
-Public → File CSS
-Hasil Akhir
-Semua menu pada navigation bar:
+### Styling
 
-Berhasil terhubung dengan route yang benar
-Menggunakan layout yang sama
-Menggunakan template header & footer
-Memiliki tampilan yang konsisten
-Project ini menunjukkan pemahaman dasar tentang konsep MVC (Model-View-Controller) pada CodeIgniter 4.
+Lokasi: folder public/
 
-Home About Contact FAQ TOS
-Lab7Web (2)
-1. Pembuatan Database dan Tabel
-Pada tahap awal, kita membuat database dan tabel untuk menyimpan data artikel.
-
-Database dibuat dengan nama:
-
-lab_ci4
-Tabel artikel dibuat untuk menyimpan data dengan beberapa field seperti:
-
-id (primary key, auto increment)
-judul
-isi
-status
-slug
-Tujuan: Menyediakan struktur penyimpanan data yang akan digunakan dalam operasi CRUD.
-
-⚙️ 2. Konfigurasi Database
-Konfigurasi database dilakukan pada file .env dengan mengatur:
-
-hostname
-database
-username
-password
-Fungsi: Agar aplikasi CodeIgniter dapat terhubung dengan database MySQL.
-
-3. Pembuatan Model
-Model dibuat dengan nama ArtikelModel.
-
-Di dalam model ini:
-
-Menggunakan $table = 'artikel'
-Mengaktifkan $allowedFields untuk menentukan field yang boleh diisi
-Menggunakan $useTimestamps jika diperlukan
-Fungsi: Model digunakan untuk mengelola interaksi dengan database seperti:
-
-mengambil data
-menyimpan data
-mengupdate data
-menghapus data
-4. Pembuatan Controller
-Controller dibuat dengan nama Artikel.
-
-Beberapa method yang dibuat antara lain:
-
-index()
-Mengambil semua data artikel dari database
-Mengirim data ke view
-Digunakan untuk menampilkan daftar artikel.
-
-view($slug)
-Mengambil satu data artikel berdasarkan slug
-Jika data tidak ditemukan, menampilkan error 404
-Digunakan untuk menampilkan detail artikel.
-
-admin_index()
-Menampilkan daftar artikel khusus halaman admin
-Digunakan untuk mengelola data (edit & delete).
-
-add()
-Menampilkan form tambah artikel
-Menyimpan data baru ke database menggunakan method insert()
-Digunakan untuk menambahkan data baru.
-
-edit($id)
-Mengambil data berdasarkan ID
-Menampilkan form edit
-Mengupdate data menggunakan method update()
-Digunakan untuk mengubah data artikel.
-
-delete($id)
-Menghapus data berdasarkan ID menggunakan method delete()
-Digunakan untuk menghapus data artikel.
-
-5. Pembuatan View
-Beberapa view yang dibuat:
-
-index.php
-Menampilkan daftar artikel
-Menampilkan judul, isi, dan gambar (jika ada)
-detail.php
-Menampilkan detail artikel secara lengkap
-admin_index.php
-Menampilkan tabel data artikel
-
-Menyediakan tombol:
-
-Edit
-Delete
-form_add.php & form_edit.php
-Digunakan untuk input data artikel
-
-Berisi field:
-
-Judul
-Isi
-Fungsi: View digunakan sebagai tampilan antarmuka pengguna.
-
-🔗 6. Routing
-Routing ditambahkan untuk menghubungkan URL dengan controller, seperti:
-
-/artikel → menampilkan daftar artikel
-/artikel/{slug} → detail artikel
-/admin/artikel → halaman admin
-/artikel/add → tambah artikel
-/artikel/edit/{id} → edit artikel
-/artikel/delete/{id} → hapus artikel
-Fungsi: Mengatur alur navigasi dalam aplikasi.
-
-7. Implementasi CRUD
-Pada praktikum ini, seluruh operasi CRUD berhasil diimplementasikan:
-
-Create → menambahkan data artikel
-Read → menampilkan daftar & detail artikel
-Update → mengedit data artikel
-Delete → menghapus data artikel
-Screenshot 2026-04-04 213454 Screenshot 2026-04-04 213511 Screenshot 2026-04-04 213528 Screenshot 2026-04-04 213548
-Lab7Web (3)
-1. Membuat Layout Utama
-Membuat template utama agar semua halaman memiliki struktur yang sama.
-
-Lokasi:
-
-app/Views/layout/main.php
-Fungsi yang digunakan:
-<?= $this->renderSection('content') ?> Digunakan untuk menampilkan isi konten dari halaman yang menggunakan layout
-
-base_url() Untuk membuat URL dinamis (CSS, link menu, dll)
-
-2. Menggunakan Layout di View
-Contoh implementasi pada file view (misalnya home.php):
-
-<?= $this->extend('layout/main') ?>
-
-<?= $this->section('content') ?>
-
-<h1><?= $title; ?></h1>
-<p><?= $content; ?></p>
-
-<?= $this->endSection() ?>
-Penjelasan:
-$this->extend('layout/main') Menghubungkan view dengan layout utama
-
-$this->section('content') Mendefinisikan bagian yang akan dimasukkan ke layout
-
-$this->endSection() Menutup section
-
-3. View Cell (Komponen Modular)
-View Cell digunakan untuk membuat komponen yang bisa dipanggil berulang, seperti:
-
-Sidebar
-Widget
-Menu
-Artikel terbaru
-4. Membuat View Cell
-Lokasi:
-
-app/Cells/ArtikelTerkini.php
-Contoh kode:
-class ArtikelTerkini extends Cell
-{
-    public function render()
-    {
-        $model = new ArtikelModel();
-        $artikel = $model->orderBy('created_at', 'DESC')
-                         ->limit(5)
-                         ->findAll();
-
-        return view('components/artikel_terkini', ['artikel' => $artikel]);
-    }
-}
-Penjelasan:
-Cell Class bawaan CodeIgniter untuk membuat View Cell
-
-orderBy('created_at', 'DESC') Mengurutkan artikel terbaru
-
-limit(5) Membatasi jumlah data
-
-view() Mengembalikan tampilan komponen
-
-5. Membuat View untuk Cell
-Lokasi:
-
-app/Views/components/artikel_terkini.php
-Contoh:
-<h3>Artikel Terkini</h3>
-<ul>
-    <?php foreach ($artikel as $row): ?>
-        <li>
-            <a href="<?= base_url('/artikel/' . $row['slug']) ?>">
-                <?= $row['judul'] ?>
-            </a>
-        </li>
-    <?php endforeach; ?>
-</ul>
-6. Memanggil View Cell di Layout
-Di dalam main.php:
-
-<?= view_cell('App\\Cells\\ArtikelTerkini::render') ?>
-Penjelasan:
-view_cell() Untuk memanggil class View Cell dan menampilkan hasilnya
-✅ Perbedaan View vs View Cell:
-View Biasa	View Cell
-Digunakan untuk halaman utama	Digunakan untuk komponen kecil
-Dipanggil dari controller	Dipanggil langsung di view
-Tidak modular	Modular & reusable
-Screenshot 2026-04-04 222419
-Lab7Web (4)
-1. Membuat Tabel User
-Digunakan untuk menyimpan data login user.
-
-CREATE TABLE user (
-  id INT(11) auto_increment,
-  username VARCHAR(200) NOT NULL,
-  useremail VARCHAR(200),
-  userpassword VARCHAR(200),
-  PRIMARY KEY(id)
-);
-2. Membuat Model User
-app/Models/UserModel.php
-
-class UserModel extends Model
-{
-    protected $table = 'user';
-    protected $primaryKey = 'id';
-    protected $useAutoIncrement = true;
-    protected $allowedFields = ['username', 'useremail', 'userpassword'];
-}
 Fungsi:
-Menghubungkan aplikasi dengan tabel user
-Mengelola data user (ambil, insert, dll)
-3. Membuat Controller User
-app/Controllers/User.php
+- Mengatur warna  
+- Membuat card  
+- Mengatur layout  
+- Merapikan tampilan  
 
-Method index()
-$model = new UserModel();
-$users = $model->findAll();
-Menampilkan semua data user
+---
 
-Method login()
-$email = $this->request->getPost('email');
-$password = $this->request->getPost('password');
-Mengambil input dari form
+### Struktur Project
 
-$login = $model->where('useremail', $email)->first();
-Mencari user berdasarkan email
+- Controllers → logika aplikasi  
+- Views → tampilan  
+- Template → header & footer  
+- Public → CSS  
 
-password_verify($password, $pass)
-Mencocokkan password dengan hash di database
+---
 
-Session Login
-$session->set([
-    'user_id' => $login['id'],
-    'user_name' => $login['username'],
-    'user_email' => $login['useremail'],
-    'logged_in' => TRUE,
-]);
-Menyimpan status login user
+### Hasil
 
-Flash Message (Error)
-$session->setFlashdata("flash_msg", "Password salah.");
-Menampilkan pesan error sementara
+- Navbar berfungsi dengan baik  
+- Tidak ada error 404  
+- Layout konsisten  
+- Menggunakan template  
 
-4. Membuat View Login
-app/Views/user/login.php
+---
 
-Fungsi yang digunakan:
-session()->getFlashdata() Menampilkan pesan error
+## Lab7Web (2)
 
-set_value('email') Menyimpan input sebelumnya jika gagal login
+### 1. Database dan Tabel
 
-5. Database Seeder
-Seeder digunakan untuk membuat data dummy user.
+Database: lab_ci4
 
-Membuat Seeder:
-php spark make:seeder UserSeeder
-Isi Seeder:
-$model->insert([
-    'username' => 'admin',
-    'useremail' => 'admin@email.com',
-    'userpassword' => password_hash('admin123', PASSWORD_DEFAULT),
-]);
-Jalankan Seeder:
-php spark db:seed UserSeeder
-6. Auth Filter
-app/Filters/Auth.php
+Tabel: artikel
 
-if (!session()->get('logged_in')) {
-    return redirect()->to('/user/login');
-}
-Mengecek apakah user sudah login atau belum
+Field:
+- id (primary key, auto increment)
+- judul
+- isi
+- status
+- slug
 
-7. Konfigurasi Filter
-app/Config/Filters.php
+Tujuan: menyimpan data artikel untuk CRUD.
 
-'auth' => \App\Filters\Auth::class,
-Mendaftarkan filter ke sistem
+---
 
-8. Routing
-app/Config/Routes.php
+### 2. Konfigurasi Database
 
-$routes->match(['get','post'], '/user/login', 'User::login');
-$routes->get('/user/logout', 'User::logout');
+File: .env
 
-$routes->group('admin', ['filter' => 'auth'], function($routes) {
-    $routes->get('artikel', 'Artikel::index');
-});
-Semua route admin akan dilindungi login
+Konfigurasi:
+- hostname  
+- database  
+- username  
+- password  
 
-9. Logout
-session()->destroy();
-Menghapus session (logout user)
+Fungsi: menghubungkan aplikasi dengan MySQL.
 
-10. Testing Login
-Akses:
+---
 
-http://localhost:8080/user/login
-Gunakan:
+### 3. Model
 
-Email    : admin@email.com
-Password : admin123
-Kesimpulan
-Login System
-Menggunakan email & password
-Password disimpan dalam bentuk hash
-Session
-Digunakan untuk menyimpan status login
-Filter
-Mengamankan halaman tertentu (admin)
-Screenshot 2026-04-04 234503
+Nama: ArtikelModel
+
+Konfigurasi:
+protected $table = 'artikel';
+protected $allowedFields = ['judul', 'isi', 'status', 'slug'];
+
+Fungsi:
+- Ambil data  
+- Simpan data  
+- Update data  
+- Hapus data  
+
+---
+
+### 4. Controller
+
+Nama: Artikel
+
+Method:
+- index() → tampilkan semua data  
+- view($slug) → detail artikel  
+- admin_index() → halaman admin  
+- add() → tambah data  
+- edit($id) → edit data  
+- delete($id) → hapus data  
+
+---
+
+### 5. View
+
+File:
+- index.php → daftar artikel  
+- detail.php → detail artikel  
+- admin_index.php → tabel admin  
+
+Fitur:
+- Tampilkan data  
+- Tombol edit  
+- Tombol delete  
+
+---
+
+### Hasil
+
+- CRUD berjalan  
+- Data tersimpan di database  
+- Admin bisa kelola data  
+- Tampilan rapi  
+
+---
+
+## Sesi Foto Website
+<img width="1920" height="1074" alt="IMG_20260408_105717_044_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/25e355a7-8d49-4230-8b56-be606f793f52" />
+<img width="1594" height="1062" alt="IMG_20260408_105707_452_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/8cafe136-5c73-4af7-bc7c-30011e7654fa" />
+<img width="1602" height="1072" alt="IMG_20260408_105659_373_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/abb74e30-df1e-4905-a240-05e368910d3a" />
+<img width="1604" height="1076" alt="IMG_20260408_105650_121_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/8bbae206-2b35-4909-8532-c30f07d3750b" />
+<img width="1604" height="1084" alt="IMG_20260408_105642_981_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/cb227406-7163-4d55-a630-2aa5e741a42f" />
+<img width="1594" height="1086" alt="IMG_20260408_105632_899_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/c1e8cac1-4dc6-439c-bfa0-f749840c1eb9" />
+<img width="1920" height="1080" alt="IMG_20260408_105622_272_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/b12a4d9f-f1de-4656-8961-67ad150ace09" />
+<img width="1920" height="1082" alt="IMG_20260408_105612_093_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/d7beb1f7-c8a0-4a8b-aae3-85056c02e6e1" />
+<img width="1920" height="1084" alt="IMG_20260408_105559_303_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/65401d6a-4189-4d50-8c73-8c64235b25dc" />
+<img width="1920" height="1088" alt="IMG_20260408_105546_418_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/c55f0248-f2c5-4e09-83d4-547125755f2f" />
+<img width="1920" height="1084" alt="IMG_20260408_105534_176_transfer_2026-04-08_110226" src="https://github.com/user-attachments/assets/bee0ce0a-e8e6-456a-bdf4-66667f5a3591" />
+
